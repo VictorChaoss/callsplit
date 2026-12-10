@@ -219,15 +219,21 @@ export default function ProtocolPage() {
           </div>
           <div className="rounded-xl border border-white/[0.06] bg-[#0A0A0A] p-4">
             <div className="text-xs text-white/40">Protocol escrow vault</div>
-            <a
-              href="https://solscan.io/account/391984zHozWvFkTvjZjy5qUYX6iRYqGARV6hQyRmhHU7"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1.5 inline-flex items-center gap-1 break-all font-mono text-xs text-[#22C55E] hover:underline"
-            >
-              391984zHozWvFkTvjZjy5qUYX6iRYqGARV6hQyRmhHU7
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-            </a>
+            {process.env.NEXT_PUBLIC_ESCROW_VAULT ? (
+              <a
+                href={`https://solscan.io/account/${process.env.NEXT_PUBLIC_ESCROW_VAULT}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1.5 inline-flex items-center gap-1 break-all font-mono text-xs text-[#22C55E] hover:underline"
+              >
+                {process.env.NEXT_PUBLIC_ESCROW_VAULT}
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            ) : (
+              <div className="mt-1.5 font-mono text-xs text-white/45">
+                Pending mainnet deployment
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -171,8 +171,14 @@ export default function PaymentsPage() {
             Loading payouts...
           </div>
         ) : tab === "PAYOUTS" ? (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+          callouts.length === 0 ? (
+            <div className="px-6 py-16 text-center text-sm text-white/45">
+              No payouts yet. Verified 2x+ Pump.fun callouts will stream here on every
+              1-hour sweep.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/[0.06] text-xs text-white/40">
                   <th className="px-5 py-3.5 font-medium">Caller</th>
@@ -252,6 +258,12 @@ export default function PaymentsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          )
+        ) : leaderboard.length === 0 ? (
+          <div className="px-6 py-16 text-center text-sm text-white/45">
+            No callers ranked yet. Call a CallSplit coin on Pump.fun and hit 2x+ to
+            appear on the leaderboard.
           </div>
         ) : (
           <div className="overflow-x-auto">

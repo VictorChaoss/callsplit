@@ -200,8 +200,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Bottom Pinned Account / CA Pill */}
         <div className="px-3 pb-3">
           <button
-            onClick={copyCa}
-            title="Copy Callsplit Contract Address"
+            onClick={() => {
+              if (PLATFORM_TOKEN.MINT) copyCa();
+            }}
+            title={
+              PLATFORM_TOKEN.MINT
+                ? "Copy Callsplit Contract Address"
+                : "$CALLSPLIT CA launching soon"
+            }
             className={`mb-1 flex items-center gap-3 rounded-full p-2 text-left transition-colors hover:bg-white/[0.05] ${
               collapsed ? "w-fit" : "w-full p-3"
             }`}
@@ -217,17 +223,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold text-white">
-                    Callsplit
+                    CallSplit
                   </span>
                   <span className="block truncate font-mono text-xs text-white/45">
-                    {shortAddr(PLATFORM_TOKEN.MINT, 4)}
+                    {PLATFORM_TOKEN.MINT
+                      ? shortAddr(PLATFORM_TOKEN.MINT, 4)
+                      : "CA pending"}
                   </span>
                 </span>
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5 shrink-0 text-white/45" />
-                )}
+                {PLATFORM_TOKEN.MINT &&
+                  (copied ? (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-white/45" />
+                  ))}
               </>
             )}
           </button>

@@ -40,8 +40,8 @@ export const ANTI_ABUSE = {
 export const PLATFORM_TOKEN = {
   NAME: "CALLSPLIT",
   TICKER: "CALLSPLIT",
-  MINT: "8QYEXFgjDUMDpJy6wGY8CMRiUPbfYmJuVZmVLwfVpump",
+  MINT: "", // Set to your new $CALLSPLIT CA once deployed
 } as const;
 
-export const DEMO_CALLER_WALLET = "7xK9mP4vR2qT8nW5zJ1yH6bF3dE8uA4sG2nP9kL3";
-export const DEMO_CALLER_HANDLE = "@trench_god";
+export const DEMO_CALLER_WALLET = "";
+export const DEMO_CALLER_HANDLE = "";

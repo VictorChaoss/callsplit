@@ -54,17 +54,23 @@ export function Footer() {
             Docs
           </Link>
 
-          <button
-            onClick={copyCa}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] px-2.5 py-1 font-mono text-[11px] text-white/60 transition-colors hover:border-white/[0.2] hover:text-white"
-          >
-            <span>{shortAddr(PLATFORM_TOKEN.MINT, 4)}</span>
-            {copied ? (
-              <Check className="h-3 w-3 text-[#22C55E]" />
-            ) : (
-              <Copy className="h-3 w-3" />
-            )}
-          </button>
+          {PLATFORM_TOKEN.MINT ? (
+            <button
+              onClick={copyCa}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] px-2.5 py-1 font-mono text-[11px] text-white/60 transition-colors hover:border-white/[0.2] hover:text-white"
+            >
+              <span>{shortAddr(PLATFORM_TOKEN.MINT, 4)}</span>
+              {copied ? (
+                <Check className="h-3 w-3 text-[#22C55E]" />
+              ) : (
+                <Copy className="h-3 w-3" />
+              )}
+            </button>
+          ) : (
+            <span className="inline-flex items-center rounded-full border border-white/[0.08] px-2.5 py-1 font-mono text-[11px] text-white/35">
+              CA pending
+            </span>
+          )}
         </div>
       </div>
     </footer>
