@@ -1,259 +1,160 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Check, Copy, Download } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 
-const SWATCHES = [
-  { name: "VOID BLACK", hex: "#000000", role: "Primary Canvas" },
-  { name: "MATTE SURFACE", hex: "#07080A", role: "Cards & Tables" },
-  { name: "SOLANA MINT", hex: "#22C55E", role: "Surgical Payout Accent" },
-  { name: "WARM WHITE", hex: "#F5F7F6", role: "Primary Ink" },
-  { name: "STEEL MUTED", hex: "#8E8E93", role: "Secondary Metadata" },
+const COPY_BLOCKS = [
+  {
+    title: "Launch announcement",
+    text: `introducing $CALLSPLIT — deploy on pump.fun & route 80% of creator fees straight to verified 2x+ native callers every hour.
+
+• no KOL upfronts
+• 5m TWAP verified · 15m no-dump guard
+• 1× at 2x+ · 2.5× at 5x+ · 4× at 10x+
+• zero 2x calls in the hour? 80% buys & burns $CALLSPLIT`,
+  },
+  {
+    title: "How it works",
+    text: `CALLSPLIT — PUMP.FUN CALLER FEE ROUTING
+
+01 / Launch natively on Pump.fun through Callsplit
+02 / Callers post native Pump.fun callouts — zero extra apps
+03 / Hit 2x+ (5m TWAP) & hold 15m → split 80% of creator fees every 1h
+04 / No 2x+ calls in the hour → fees auto-buy & burn $CALLSPLIT`,
+  },
 ];
 
-const LAUNCH_COPY = [
-  {
-    id: "x-launch",
-    label: "X LAUNCH ANNOUNCEMENT (PINNED TWEET)",
-    text: `pump.fun pays callers next to nothing.
-
-we fixed it.
-
-introducing $CALLOUT — the launchpad that piggybacks off pump.fun & routes 80% of creator fees straight to verified 5x+ native callers.
-
-• deploy on pump.fun with a ...call CA
-• callers use pump.fun's native callouts (zero signup)
-• hit 5x (<$250K MC) or 2x ($250K+ MC) → split 80% of dev fees
-• sell >50% within 15m of calling → forfeited (no-dump guard)
-• zero 2x calls on a coin? 80% buys & burns $CALLOUT
-
-call winners. get paid. no KOL upfronts.`,
-  },
-  {
-    id: "tg-pin",
-    label: "TELEGRAM PINNED ANNOUNCEMENT",
-    text: `🟢 WELCOME TO $CALLOUT
-
-The first launchpad built on top of Pump.fun that pays native callers 80% of dev fees.
-
-HOW IT WORKS:
-01 / Devs launch on Pump.fun via $CALLOUT (...call vanity mint)
-02 / Callers call it natively on Pump.fun — zero extra apps
-03 / Hit 5x (<$250K MC) or 2x ($250K+ MC) → Claim 80% of creator fees every 1h
-04 / Coin tops out? Fees waterfall to 2x+ callers. Zero 2x calls? 80% auto-buys & burns $CALLOUT.
-
-ANTI-ABUSE LOCKED ON:
-• 15m No-Dump Rule (dumping >50% forfeits payout)
-• Max 5 eligible calls / 24h per wallet
-• √Multiple + 25% max wallet cap (small trenchers eat equally)`,
-  },
-  {
-    id: "dev-pitch",
-    label: "DEV PITCH (REPLY / DM COPY)",
-    text: `stop paying KOLs 5 SOL upfront just to dump on your chart.
-
-launch your coin on Pump.fun through $CALLOUT — full Pump.fun curve + PumpSwap graduation, you keep 10% of dev fees, and 80% goes ONLY to native Pump.fun callers who actually send your chart 5x+ without dumping within 15m.`,
-  },
+const PALETTE = [
+  { name: "Canvas", hex: "#0A0A0A" },
+  { name: "Card", hex: "#171717" },
+  { name: "Primary", hex: "#FFFFFF" },
+  { name: "Secondary", hex: "#8E8E93" },
+  { name: "Payout", hex: "#22C55E" },
 ];
 
 export default function BrandPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const copyText = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
+  const copyText = (id: string, value: string) => {
+    navigator.clipboard.writeText(value);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 1500);
   };
 
   return (
-    <div className="space-y-12">
-      <div className="border-b border-white/[0.08] pb-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[#8E8E93] uppercase hover:text-white"
-        >
-          <ArrowLeft className="h-3 w-3" /> BACK TO BOUNTY INDEX
-        </Link>
-        <div className="mt-3 font-mono text-[11px] tracking-[0.12em] text-[#22C55E] uppercase">
-          05 / BRAND &amp; LAUNCH MEDIA KIT
-        </div>
-        <h1 className="font-display mt-1 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
-          $CALLOUT ASSETS &amp; COPY
+    <div className="space-y-10 pt-8">
+      <div>
+        <h1 className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">
+          Brand kit
         </h1>
-        <p className="mt-2 max-w-xl text-sm text-[#8E8E93]">
-          Official logo mark, X/DexScreener banner, launch promo graphics, color tokens,
-          and ready-to-post CT launch copy.
+        <p className="mt-1.5 text-sm text-white/45">
+          Official Callsplit vector marks, monochrome palette, and ready-to-post copy.
         </p>
       </div>
 
-      {/* Row 1: Logo + 3:1 Header Banner */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="flex flex-col justify-between border border-white/[0.08] bg-[#141414] p-6 lg:col-span-4">
+      {/* Vector Logos */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="flex flex-col justify-between rounded-2xl border border-white/[0.06] bg-[#171717] p-6 lg:col-span-8">
           <div>
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.11em] text-[#8E8E93] uppercase">
-              <span>OFFICIAL LOGO MARK</span>
-              <span>512×512 · PFP</span>
-            </div>
-            <div className="mt-4 flex aspect-square items-center justify-center border border-white/[0.08] bg-[#0F0F0F] p-6">
+            <div className="text-sm font-medium text-white">Wordmark (White SVG)</div>
+            <div className="mt-4 flex h-44 items-center justify-center rounded-xl border border-white/[0.06] bg-[#0A0A0A] p-8">
               <img
-                src="/logo.png"
-                alt="$CALLOUT Logo"
-                className="h-full w-full object-contain"
+                src="/callsplit-logo-white.svg"
+                alt="Callsplit Wordmark"
+                className="max-h-14 w-auto object-contain"
               />
             </div>
           </div>
-
           <a
-            href="/logo.png"
-            download="callout-logo.png"
-            className="arch-btn arch-btn-accent mt-5 w-full py-2.5"
+            href="/callsplit-logo-white.svg"
+            download="callsplit-logo-white.svg"
+            className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-white text-xs font-medium text-[#0A0A0A] transition-colors hover:bg-neutral-200"
           >
-            <Download className="h-3.5 w-3.5" /> DOWNLOAD LOGO.PNG
+            <Download className="h-3.5 w-3.5" /> Download wordmark SVG
           </a>
         </div>
 
-        <div className="flex flex-col justify-between border border-white/[0.08] bg-[#141414] p-6 lg:col-span-8">
+        <div className="flex flex-col justify-between rounded-2xl border border-white/[0.06] bg-[#171717] p-6 lg:col-span-4">
           <div>
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.11em] text-[#8E8E93] uppercase">
-              <span>X / DEXSCREENER HEADER BANNER</span>
-              <span>1500×500 · 3:1</span>
-            </div>
-            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-[#0F0F0F]">
+            <div className="text-sm font-medium text-white">Mark (White SVG)</div>
+            <div className="mt-4 flex h-44 items-center justify-center rounded-xl border border-white/[0.06] bg-[#0A0A0A] p-8">
               <img
-                src="/banner.png"
-                alt="$CALLOUT Banner"
-                className="h-auto w-full object-cover"
+                src="/callsplit-icon.svg"
+                alt="Callsplit Mark"
+                className="h-20 w-20 object-contain"
               />
             </div>
           </div>
-
           <a
-            href="/banner.png"
-            download="callout-banner.png"
-            className="arch-btn mt-5 w-full py-2.5"
+            href="/callsplit-icon.svg"
+            download="callsplit-mark-white.svg"
+            className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] text-xs font-medium text-white transition-colors hover:bg-white/[0.06]"
           >
-            <Download className="h-3.5 w-3.5" /> DOWNLOAD BANNER.PNG
+            <Download className="h-3.5 w-3.5" /> Download mark SVG
           </a>
         </div>
       </div>
 
-      {/* Row 2: X Launch Announcement 16:9 + Square Flywheel Visual */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="flex flex-col justify-between border border-white/[0.08] bg-[#141414] p-6 lg:col-span-7">
-          <div>
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.11em] text-[#8E8E93] uppercase">
-              <span>X LAUNCH ANNOUNCEMENT GRAPHIC</span>
-              <span>16:9 · FEED POST</span>
-            </div>
-            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-[#0F0F0F]">
-              <img
-                src="/promo-launch.png"
-                alt="$CALLOUT Launch Promo"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-
-          <a
-            href="/promo-launch.png"
-            download="callout-launch-promo.png"
-            className="arch-btn mt-5 w-full py-2.5"
-          >
-            <Download className="h-3.5 w-3.5" /> DOWNLOAD PROMO-LAUNCH.PNG
-          </a>
-        </div>
-
-        <div className="flex flex-col justify-between border border-white/[0.08] bg-[#141414] p-6 lg:col-span-5">
-          <div>
-            <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.11em] text-[#8E8E93] uppercase">
-              <span>FLYWHEEL EXPLAINER VISUAL</span>
-              <span>1:1 · X / TG PIN</span>
-            </div>
-            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-[#0F0F0F]">
-              <img
-                src="/promo-flywheel.png"
-                alt="$CALLOUT Flywheel"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-
-          <a
-            href="/promo-flywheel.png"
-            download="callout-flywheel.png"
-            className="arch-btn mt-5 w-full py-2.5"
-          >
-            <Download className="h-3.5 w-3.5" /> DOWNLOAD PROMO-FLYWHEEL.PNG
-          </a>
-        </div>
-      </div>
-
-      {/* Viral Launch Copy Kit */}
-      <section className="space-y-4">
-        <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#22C55E] uppercase">
-          READY-TO-POST LAUNCH COPY
-        </div>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {LAUNCH_COPY.map((item) => (
-            <div
-              key={item.id}
-              className="flex flex-col justify-between border border-white/[0.08] bg-[#141414] p-5"
+      {/* Palette */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-medium text-white/50">Color palette</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {PALETTE.map((swatch) => (
+            <button
+              key={swatch.hex}
+              onClick={() => copyText(swatch.hex, swatch.hex)}
+              className="group rounded-2xl border border-white/[0.06] bg-[#171717] p-3.5 text-left transition-colors hover:border-white/20"
             >
-              <div>
-                <div className="border-b border-white/[0.08] pb-2.5 font-mono text-[10px] font-bold tracking-[0.1em] text-white uppercase">
-                  {item.label}
+              <div
+                className="h-14 w-full rounded-xl border border-white/[0.1]"
+                style={{ backgroundColor: swatch.hex }}
+              />
+              <div className="mt-3 flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-medium text-white">{swatch.name}</div>
+                  <div className="font-mono text-[11px] text-white/45">{swatch.hex}</div>
                 </div>
-                <pre className="mt-3 whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#8E8E93]">
-                  {item.text}
-                </pre>
-              </div>
-              <button
-                onClick={() => copyText(item.id, item.text)}
-                className="arch-btn mt-5 w-full py-2"
-              >
-                {copiedId === item.id ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#22C55E]" /> COPIED
-                  </>
+                {copiedId === swatch.hex ? (
+                  <Check className="h-3.5 w-3.5 text-[#22C55E]" />
                 ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" /> COPY TEXT
-                  </>
+                  <Copy className="h-3.5 w-3.5 text-white/30 group-hover:text-white/70" />
                 )}
-              </button>
-            </div>
+              </div>
+            </button>
           ))}
         </div>
       </section>
 
-      {/* Color Tokens */}
+      {/* Ready-to-Post Copy */}
       <section className="space-y-3">
-        <div className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#8E8E93] uppercase">
-          COLOR ARCHITECTURE
-        </div>
-        <div className="grid grid-cols-2 border border-white/[0.08] bg-[#141414] sm:grid-cols-5">
-          {SWATCHES.map((s) => (
-            <button
-              key={s.hex}
-              onClick={() => copyText(s.hex, s.hex)}
-              className="group border-b border-r border-white/[0.08] p-4 text-left transition hover:bg-[#1A1A1A] sm:border-b-0"
+        <h2 className="text-sm font-medium text-white/50">Copy templates</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {COPY_BLOCKS.map((block) => (
+            <div
+              key={block.title}
+              className="flex flex-col justify-between rounded-2xl border border-white/[0.06] bg-[#171717] p-5"
             >
-              <div
-                className="h-12 w-full border border-white/15"
-                style={{ backgroundColor: s.hex }}
-              />
-              <div className="mt-3 flex items-center justify-between font-mono text-[11px] font-bold text-white">
-                <span>{s.hex}</span>
-                {copiedId === s.hex ? (
-                  <Check className="h-3 w-3 text-[#22C55E]" />
-                ) : (
-                  <Copy className="h-3 w-3 text-[#636366] group-hover:text-white" />
-                )}
+              <div>
+                <div className="text-sm font-medium text-white">{block.title}</div>
+                <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-white/[0.06] bg-[#0A0A0A] p-4 font-mono text-xs leading-relaxed text-white/70">
+                  {block.text}
+                </pre>
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-[#8E8E93]">{s.name}</div>
-              <div className="text-[11px] text-[#636366]">{s.role}</div>
-            </button>
+              <button
+                onClick={() => copyText(block.title, block.text)}
+                className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full border border-white/[0.12] text-xs font-medium text-white transition-colors hover:bg-white/[0.06]"
+              >
+                {copiedId === block.title ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#22C55E]" /> Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" /> Copy text
+                  </>
+                )}
+              </button>
+            </div>
           ))}
         </div>
       </section>

@@ -23,11 +23,9 @@ export function CoinChart({
   currentMc,
   requiredMultiple,
   callouts,
-  onSimulatePump,
 }: Props) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // Build deterministic, realistic trench chart curve ending at currentMc
   const points = useMemo<ChartPoint[]>(() => {
     const seed = ticker
       .split("")
@@ -42,10 +40,9 @@ export function CoinChart({
     const arr: ChartPoint[] = [];
     for (let i = 0; i < count; i++) {
       const t = i / (count - 1);
-      // Smooth exponential trench run + subtle realistic pullbacks
       const base = startMc * Math.pow(currentMc / startMc, Math.pow(t, 0.85));
-      const wave1 = Math.sin(i * 0.45 + seed) * 0.11;
-      const wave2 = Math.cos(i * 1.1 + seed * 0.5) * 0.05;
+      const wave1 = Math.sin(i * 0.45 + seed) * 0.1;
+      const wave2 = Math.cos(i * 1.1 + seed * 0.5) * 0.045;
       const mc =
         i === count - 1
           ? currentMc
@@ -54,23 +51,24 @@ export function CoinChart({
       arr.push({
         idx: i,
         mc,
-        label: minsAgo === 0 ? "NOW" : `-${minsAgo}m`,
+        label: minsAgo === 0 ? "Now" : `${minsAgo}m ago`,
       });
     }
     return arr;
   }, [ticker, currentMc, callouts]);
 
   const width = 920;
-  const height = 270;
-  const padL = 14;
+  const height = 280;
+  const padL = 16;
   const padR = 72;
-  const padT = 22;
+  const padT = 28;
   const padB = 26;
 
-  const maxMc = Math.max(
-    ...points.map((p) => p.mc),
-    ...callouts.map((c) => c.entryMc * requiredMultiple * 0.55)
-  ) * 1.08;
+  const maxMc =
+    Math.max(
+      ...points.map((p) => p.mc),
+      ...callouts.map((c) => c.entryMc * requiredMultiple * 0.55)
+    ) * 1.08;
   const minMc = Math.min(...points.map((p) => p.mc)) * 0.88;
   const range = Math.max(1, maxMc - minMc);
 
@@ -79,15 +77,24 @@ export function CoinChart({
   const yOf = (mc: number) =>
     padT + (1 - (mc - minMc) / range) * (height - padT - padB);
 
-  const linePath = points
-    .map((p, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(p.mc).toFixed(1)}`)
-    .join(" ");
+  // Smooth Catmull-Rom-like quadratic path for an Apple Stocks / Linear feel
+  const linePath = useMemo(() => {
+    if (points.length < 2) return "";
+    let d = `M ${xOf(0).toFixed(1)} ${yOf(points[0].mc).toFixed(1)}`;
+    for (let i = 1; i < points.length - 1; i++) {
+      const xc = (xOf(i) + xOf(i + 1)) / 2;
+      const yc = (yOf(points[i].mc) + yOf(points[i + 1].mc)) / 2;
+      d += ` Q ${xOf(i).toFixed(1)} ${yOf(points[i].mc).toFixed(1)}, ${xc.toFixed(1)} ${yc.toFixed(1)}`;
+    }
+    const last = points.length - 1;
+    d += ` L ${xOf(last).toFixed(1)} ${yOf(points[last].mc).toFixed(1)}`;
+    return d;
+  }, [points]);
 
   const areaPath = `${linePath} L ${xOf(points.length - 1).toFixed(1)} ${(
     height - padB
   ).toFixed(1)} L ${xOf(0).toFixed(1)} ${(height - padB).toFixed(1)} Z`;
 
-  // Map each callout to the closest point index on the curve for plotted entry pins
   const plottedCallouts = useMemo(() => {
     return callouts.slice(0, 5).map((c) => {
       let bestIdx = 4;
@@ -103,43 +110,53 @@ export function CoinChart({
     });
   }, [callouts, points]);
 
-  const gridTicks = [0, 0.25, 0.5, 0.75, 1].map((r) => minMc + range * r);
-  const activePoint = hoveredIdx !== null ? points[hoveredIdx] : points[points.length - 1];
+  const gridTicks = [0, 0.33, 0.66, 1].map((r) => minMc + range * r);
+  const activePoint =
+    hoveredIdx !== null ? points[hoveredIdx] : points[points.length - 1];
+  const pctChange =
+    points[0].mc > 0
+      ? Math.round(((activePoint.mc - points[0].mc) / points[0].mc) * 100)
+      : 0;
 
   return (
-    <div className="border border-white/[0.08] bg-[#141414]">
-      {/* Chart Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3">
-        <div className="flex items-center gap-4 font-mono text-xs">
-          <span className="font-semibold tracking-[0.1em] text-white uppercase">
-            ${ticker} / USD · LIVE 5M TWAP CHART
-          </span>
-          <span className="text-[#22C55E] font-bold">
+    <div className="bg-[#171717]">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-4">
+        <div className="flex items-baseline gap-3">
+          <span className="text-sm font-medium text-white">${ticker}</span>
+          <span className="money-figure text-lg font-semibold text-white">
             {formatMc(activePoint.mc)}
           </span>
-          <span className="text-[10px] text-[#636366]">{activePoint.label}</span>
+          <span
+            className={`money-figure text-xs font-medium ${
+              pctChange >= 0 ? "text-[#22C55E]" : "text-red-400"
+            }`}
+          >
+            {pctChange >= 0 ? `+${pctChange}%` : `${pctChange}%`}
+          </span>
+          <span className="text-xs text-white/35">{activePoint.label}</span>
         </div>
 
-        <div className="font-mono text-[10px] tracking-[0.08em] text-[#8E8E93]">
-          ACTIVE TIER: {requiredMultiple}X MINIMUM
-        </div>
+        <span className="rounded-full border border-white/[0.08] bg-[#0A0A0A] px-3 py-1 text-[11px] text-white/55">
+          5m TWAP · {requiredMultiple}x tier
+        </span>
       </div>
 
-      {/* Interactive SVG Chart */}
-      <div className="relative w-full overflow-x-auto bg-[#0F0F0F] px-2 py-3">
+      {/* Interactive Chart Canvas */}
+      <div className="relative w-full overflow-x-auto bg-[#0F0F0F] px-3 py-4">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-[260px] w-full min-w-[640px]"
+          className="h-[268px] w-full min-w-[600px]"
           onMouseLeave={() => setHoveredIdx(null)}
         >
           <defs>
-            <linearGradient id="calloutAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#22C55E" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="#22C55E" stopOpacity="0.0" />
+            <linearGradient id="callsplitAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
-          {/* Horizontal 1px Architectural Gridlines */}
+          {/* Subtle Hairline Grid */}
           {gridTicks.map((val, idx) => {
             const y = yOf(val);
             return (
@@ -149,13 +166,13 @@ export function CoinChart({
                   y1={y}
                   x2={width - padR}
                   y2={y}
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="rgba(255,255,255,0.05)"
                   strokeWidth="1"
                 />
                 <text
-                  x={width - padR + 8}
-                  y={y + 3}
-                  fill="#636366"
+                  x={width - padR + 10}
+                  y={y + 3.5}
+                  fill="rgba(255,255,255,0.34)"
                   fontSize="10"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -165,22 +182,23 @@ export function CoinChart({
             );
           })}
 
-          {/* Area + Sharp Price Line */}
-          <path d={areaPath} fill="url(#calloutAreaGrad)" />
+          {/* Area + Smooth White Line */}
+          <path d={areaPath} fill="url(#callsplitAreaGrad)" />
           <path
             d={linePath}
             fill="none"
-            stroke="#22C55E"
+            stroke="#ffffff"
             strokeWidth="2"
+            strokeLinecap="round"
             strokeLinejoin="round"
           />
 
-          {/* Plotted Native Pump.fun Caller Entry Markers */}
+          {/* Plotted Caller Entry Pins */}
           {plottedCallouts.map(({ callout, idx }) => {
             const cx = xOf(idx);
             const cy = yOf(points[idx].mc);
             const isDisq = callout.status === "DISQUALIFIED";
-            const color = isDisq ? "#f87171" : "#22C55E";
+            const dotColor = isDisq ? "#f87171" : "#22C55E";
             return (
               <g key={callout.id}>
                 <line
@@ -188,37 +206,37 @@ export function CoinChart({
                   y1={cy}
                   x2={cx}
                   y2={height - padB}
-                  stroke={color}
-                  strokeOpacity="0.35"
-                  strokeDasharray="3 3"
+                  stroke={dotColor}
+                  strokeOpacity="0.25"
+                  strokeDasharray="2 3"
                   strokeWidth="1"
                 />
                 <circle
                   cx={cx}
                   cy={cy}
                   r="4.5"
-                  fill="#000000"
-                  stroke={color}
+                  fill="#0A0A0A"
+                  stroke={dotColor}
                   strokeWidth="2"
                 />
                 <rect
-                  x={cx - 46}
-                  y={Math.max(4, cy - 26)}
-                  width="92"
-                  height="17"
-                  fill="#07080a"
-                  stroke={color}
-                  strokeWidth="0.8"
-                  rx="1"
+                  x={cx - 44}
+                  y={Math.max(4, cy - 28)}
+                  width="88"
+                  height="18"
+                  fill="#171717"
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="1"
+                  rx="9"
                 />
                 <text
                   x={cx}
-                  y={Math.max(15, cy - 15)}
+                  y={Math.max(16, cy - 16)}
                   textAnchor="middle"
-                  fill={color}
-                  fontSize="9"
-                  fontWeight="700"
-                  fontFamily="JetBrains Mono, monospace"
+                  fill={isDisq ? "#f87171" : "#ffffff"}
+                  fontSize="9.5"
+                  fontWeight="500"
+                  fontFamily="Inter, -apple-system, sans-serif"
                 >
                   {callout.callerHandle.slice(0, 11)}
                 </text>
@@ -232,7 +250,7 @@ export function CoinChart({
             const x = xOf(i);
             return (
               <rect
-                key={i}
+                key={p.idx}
                 x={x - colW / 2}
                 y={padT}
                 width={colW}
@@ -250,33 +268,35 @@ export function CoinChart({
                 y1={padT}
                 x2={xOf(hoveredIdx)}
                 y2={height - padB}
-                stroke="rgba(255,255,255,0.25)"
+                stroke="rgba(255,255,255,0.18)"
                 strokeWidth="1"
               />
               <circle
                 cx={xOf(hoveredIdx)}
                 cy={yOf(points[hoveredIdx].mc)}
-                r="4"
+                r="4.5"
                 fill="#ffffff"
+                stroke="#0A0A0A"
+                strokeWidth="2"
               />
             </g>
           )}
         </svg>
       </div>
 
-      {/* Legend Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] px-5 py-2.5 font-mono text-[10px] text-[#8E8E93]">
+      {/* Subtle Footer Legend */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] px-5 py-3 text-xs text-white/40">
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#22C55E]" />
-            VERIFIED CALLER ENTRY
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+            Verified caller entry
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-red-400" />
-            FORFEITED (DUMPED &lt;15M)
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-red-400" />
+            Forfeited (&lt;15m dump)
           </span>
         </div>
-        <span>ACTIVE TIER: {requiredMultiple}X MINIMUM</span>
+        <span>Hover chart to inspect MC</span>
       </div>
     </div>
   );

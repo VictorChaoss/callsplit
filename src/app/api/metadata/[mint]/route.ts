@@ -35,7 +35,7 @@ async function loadMetadata(mint: string): Promise<Record<string, unknown> | nul
     const payload: Record<string, unknown> = {
       name: coin.name,
       symbol: coin.ticker,
-      description: coin.description || `Launched on $CALLOUT (${baseUrl})`,
+      description: coin.description || `Launched on $CALLSPLIT (${baseUrl})`,
       image,
       showName: true,
       createdOn: "https://pump.fun",

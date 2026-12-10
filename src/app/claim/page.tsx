@@ -59,7 +59,7 @@ export default function ClaimPage() {
       let signature: string | undefined;
 
       if (connected && signMessage) {
-        message = `CLAIM $CALLOUT REWARDS\nWallet: ${activeWallet}\nTimestamp: ${Date.now()}`;
+        message = `CLAIM $CALLSPLIT REWARDS\nWallet: ${activeWallet}\nTimestamp: ${Date.now()}`;
         const sigBytes = await signMessage(new TextEncoder().encode(message));
         signature = bs58.encode(sigBytes);
       }
@@ -94,7 +94,7 @@ export default function ClaimPage() {
     const sol = c.claimed ? c.claimedSol : c.estimatedPayoutSol;
     const text = `just got paid ${formatSol(sol)} in pump.fun dev fees for calling $${
       c.coinTicker
-    } at ${formatMc(c.entryMc)} (${c.peakMultiple}x) on $CALLOUT.\n\nno KOL upfronts. just call winners on pump.fun & split the dev fees every hour.`;
+    } at ${formatMc(c.entryMc)} (${c.peakMultiple}x) on $CALLSPLIT.\n\nno KOL upfronts. just call winners on pump.fun & split the dev fees every hour.`;
     navigator.clipboard.writeText(text);
     setCopiedTweet(true);
     setTimeout(() => setCopiedTweet(false), 1800);

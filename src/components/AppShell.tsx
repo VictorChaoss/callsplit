@@ -17,6 +17,7 @@ import {
   PlusSquare,
   Search,
   TrendingUp,
+  Wallet,
   X,
 } from "lucide-react";
 import { PLATFORM_TOKEN } from "@/lib/pump/constants";
@@ -32,6 +33,7 @@ const WalletMultiButton = dynamic(
 const NAV_ITEMS = [
   { href: "/", label: "Home", icon: LayoutGrid },
   { href: "/explore", label: "Explore", icon: Compass },
+  { href: "/payments", label: "Payments", icon: Wallet },
   { href: "/claim", label: "Claim Fees", icon: Download },
   { href: "/flywheel", label: "Flywheel", icon: TrendingUp },
   { href: "/launch", label: "Launch", icon: PlusSquare },

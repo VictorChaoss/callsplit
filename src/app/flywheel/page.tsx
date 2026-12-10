@@ -59,7 +59,7 @@ export default function FlywheelPage() {
           <p className="mt-1.5 max-w-2xl text-sm text-white/45">
             Every hour, coins without a verified 2x+ callout automatically sweep their
             Pump.fun &amp; PumpSwap creator fee vault into buying back and burning{" "}
-            <span className="text-white">$CALLOUT</span>.
+            <span className="text-white">$CALLSPLIT</span>.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default function FlywheelPage() {
       {/* 4-Tile Bento Metrics */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-white/[0.06] bg-[#171717] p-5">
-          <div className="text-[13px] text-white/45">SOL swept to $CALLOUT</div>
+          <div className="text-[13px] text-white/45">SOL swept to $CALLSPLIT</div>
           <div className="money-figure mt-2 text-2xl font-semibold text-white">
             {formatSol(stats.totalSolSweptToBuyback)}
           </div>
@@ -82,7 +82,7 @@ export default function FlywheelPage() {
         </div>
 
         <div className="rounded-2xl border border-white/[0.06] bg-[#171717] p-5">
-          <div className="text-[13px] text-white/45">$CALLOUT burned</div>
+          <div className="text-[13px] text-white/45">$CALLSPLIT burned</div>
           <div className="money-figure mt-2 text-2xl font-semibold text-white">
             {(stats.totalCallBurned / 1_000_000).toFixed(2)}M
           </div>
@@ -126,7 +126,7 @@ export default function FlywheelPage() {
                 <th className="px-5 py-3 font-medium">Round</th>
                 <th className="px-4 py-3 font-medium">Source coin (&lt;2x)</th>
                 <th className="px-4 py-3 text-right font-medium">SOL swept</th>
-                <th className="px-4 py-3 text-right font-medium">$CALLOUT burned</th>
+                <th className="px-4 py-3 text-right font-medium">$CALLSPLIT burned</th>
                 <th className="px-4 py-3 font-medium">Tx</th>
                 <th className="px-5 py-3 text-right font-medium">Time</th>
               </tr>
@@ -150,7 +150,7 @@ export default function FlywheelPage() {
                     {formatSol(bb.solSwept)}
                   </td>
                   <td className="money-figure px-4 py-3.5 text-right font-mono font-medium text-[#22C55E]">
-                    {bb.callTokensBought.toLocaleString()} $CALLOUT
+                    {bb.callTokensBought.toLocaleString()} $CALLSPLIT
                   </td>
                   <td className="px-4 py-3.5 font-mono text-xs text-white/45">
                     {shortAddr(bb.txSignature, 5)}

@@ -55,7 +55,7 @@ const TIERS = [
     condition: "0 verified 2x+ calls",
     weight: "Buyback & burn",
     outcome:
-      "Fees from coins without a 2x+ call sweep automatically into buying back and burning $CALLOUT.",
+      "Fees from coins without a 2x+ call sweep automatically into buying back and burning $CALLSPLIT.",
   },
 ];
 
@@ -99,7 +99,7 @@ const FAQS = [
   },
   {
     q: "How often do fee sweeps happen?",
-    a: "Creator fee vaults are swept and settled every 1 hour. Qualifying callers can claim their SOL immediately after settlement, while non-2x coins sweep into $CALLOUT buyback & burn.",
+    a: "Creator fee vaults are swept and settled every 1 hour. Qualifying callers can claim their SOL immediately after settlement, while non-2x coins sweep into $CALLSPLIT buyback & burn.",
   },
   {
     q: "How do I know someone can’t claim my SOL?",
@@ -107,7 +107,7 @@ const FAQS = [
   },
   {
     q: "Which liquidity pairs are supported?",
-    a: "Pump.fun native SOL, USDC, and Custom pairs (including pairing directly with $CALLOUT).",
+    a: "Pump.fun native SOL, USDC, and Custom pairs (including pairing directly with $CALLSPLIT).",
   },
 ];
 

@@ -151,7 +151,7 @@ export default function HomePage() {
         >
           Callsplit routes each Pump.fun coin&apos;s creator fees to verified 2x+
           callers every hour. Unqualified fees automatically buy back &amp; burn
-          $CALLOUT.
+          $CALLSPLIT.
         </p>
 
         <div
@@ -258,9 +258,9 @@ export default function HomePage() {
           <TileOverlay label="Explore" />
         </Link>
 
-        {/* TILE 2: CLAIM FEES / PAYOUTS (col-span-3) — Live Scrolling Payout Rows */}
+        {/* TILE 2: PAYMENTS (col-span-3) — Live Scrolling Payout Rows */}
         <Link
-          href="/claim"
+          href="/payments"
           className="group/card relative isolate flex aspect-[4/3] flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-[#171717] transition-all hover:border-white/20 hover:shadow-lg hover:shadow-white/[0.03] sm:col-span-3 sm:aspect-auto sm:h-[280px]"
         >
           <div className="absolute inset-0 overflow-hidden p-5" aria-hidden="true">
@@ -297,7 +297,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <TileOverlay label="Claim Fees" />
+          <TileOverlay label="Payments" />
         </Link>
 
         {/* TILE 3: FLYWHEEL / ANALYTICS (col-span-2) — Clean Fee Curve Widget */}
@@ -432,7 +432,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center justify-between px-2.5 py-1.5">
                   <span className="text-white/45">fallback_sink</span>
-                  <span className="text-[#22C55E]">burn($CALLOUT)</span>
+                  <span className="text-[#22C55E]">burn($CALLSPLIT)</span>
                 </div>
               </div>
 

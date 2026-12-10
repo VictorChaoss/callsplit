@@ -75,7 +75,7 @@ export function CoinDetailClient({
         ? "5x+ boost active"
         : distribution.payoutMode === "WATERFALL_2X"
           ? "2x+ fallback active"
-          : "0 qualified · routes to $CALLOUT burn";
+          : "0 qualified · routes to $CALLSPLIT burn";
 
   return (
     <div className="space-y-6 pt-8">

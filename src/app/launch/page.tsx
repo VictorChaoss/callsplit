@@ -355,7 +355,7 @@ export default function LaunchPage() {
                   onClick={() => setCustomPairMint(PLATFORM_TOKEN.MINT)}
                   className="rounded-xl border border-white/[0.12] px-3.5 text-xs font-medium text-white hover:bg-white/[0.06]"
                 >
-                  $CALLOUT
+                  $CALLSPLIT
                 </button>
               </div>
             )}
@@ -521,7 +521,7 @@ export default function LaunchPage() {
               </div>
               <div className="flex items-center justify-between py-2.5">
                 <span className="text-white/55">No 2x+ calls in round</span>
-                <span className="text-white">Buyback &amp; burn $CALLOUT</span>
+                <span className="text-white">Buyback &amp; burn $CALLSPLIT</span>
               </div>
             </div>
           </div>

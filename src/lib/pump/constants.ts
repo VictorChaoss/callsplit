@@ -38,8 +38,8 @@ export const ANTI_ABUSE = {
 } as const;
 
 export const PLATFORM_TOKEN = {
-  NAME: "CALLOUT",
-  TICKER: "CALLOUT",
+  NAME: "CALLSPLIT",
+  TICKER: "CALLSPLIT",
   MINT: "8QYEXFgjDUMDpJy6wGY8CMRiUPbfYmJuVZmVLwfVpump",
 } as const;
 
