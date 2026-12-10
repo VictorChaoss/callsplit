@@ -6,7 +6,20 @@ import { AppShell } from "@/components/AppShell";
 export const metadata: Metadata = {
   title: "Callsplit — Route Creator Fees to 2x+ Callers",
   description:
-    "Deploy on Pump.fun with creator fees routed to verified 2x+ native callers every hour. No 2x? Fees automatically buy back & burn.",
+    "Deploy on Pump.fun with creator fees routed to verified 2x+ native callers every hour. No 2x? Fees automatically buy back & burn $CALLSPLIT.",
+  openGraph: {
+    title: "Callsplit — Route Creator Fees to 2x+ Callers",
+    description:
+      "Deploy natively on Pump.fun. Verified 2x+ callers split 80% of creator fees every hour.",
+    siteName: "Callsplit",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Callsplit — Route Creator Fees to 2x+ Callers",
+    description:
+      "Deploy natively on Pump.fun. Verified 2x+ callers split 80% of creator fees every hour.",
+  },
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -21,8 +21,10 @@ import {
   X,
 } from "lucide-react";
 import { PLATFORM_TOKEN } from "@/lib/pump/constants";
-import { shortAddr } from "@/lib/format";
+import { formatMc, formatSol, shortAddr } from "@/lib/format";
 import { Footer } from "@/components/Footer";
+import { TokenAvatar } from "@/components/TokenAvatar";
+import type { CoinWithStats } from "@/components/CoinCard";
 
 const WalletMultiButton = dynamic(
   () =>
@@ -46,7 +48,64 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Live typeahead search state
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [coinsCache, setCoinsCache] = useState<CoinWithStats[] | null>(null);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const loadCoinsForSearch = () => {
+    if (coinsCache !== null) return;
+    fetch("/api/coins")
+      .then((r) => r.json())
+      .then((d) => setCoinsCache(d.coins ?? []))
+      .catch(() => setCoinsCache([]));
+  };
+
+  // Close search dropdown on outside click or Escape; open on Cmd/Ctrl+K
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        loadCoinsForSearch();
+        setSearchOpen(true);
+        searchInputRef.current?.focus();
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
+        searchInputRef.current?.blur();
+      }
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (
+        searchWrapRef.current &&
+        !searchWrapRef.current.contains(e.target as Node)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onMouseDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onMouseDown);
+    };
+  }, [coinsCache]);
+
+  const searchResults = useMemo(() => {
+    const list = coinsCache ?? [];
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return list.slice(0, 5);
+    return list
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.ticker.toLowerCase().includes(q) ||
+          c.mint.toLowerCase().includes(q)
+      )
+      .slice(0, 6);
+  }, [coinsCache, searchQuery]);
 
   const copyCa = () => {
     navigator.clipboard.writeText(PLATFORM_TOKEN.MINT);
@@ -57,6 +116,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
+    setSearchOpen(false);
     if (!q) {
       router.push("/explore");
       return;
@@ -96,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </Link>
 
-          {/* Primary Nav (Exact X / UsePaid Scale: text-xl leading-[26px] gap-5) */}
+          {/* Primary Nav */}
           <nav aria-label="Primary" className="mt-1">
             <ul className="flex flex-col gap-0.5">
               {NAV_ITEMS.map((item) => {
@@ -203,22 +263,121 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               />
             </Link>
 
-            {/* Centered Pill Search Bar (Exact UsePaid h-11 max-w-[560px]) */}
-            <form
-              onSubmit={handleSearch}
-              className="hidden min-w-0 flex-1 justify-center lg:flex"
+            {/* Centered Live Typeahead Pill Search */}
+            <div
+              ref={searchWrapRef}
+              className="relative hidden min-w-0 flex-1 justify-center lg:flex"
             >
-              <div className="flex h-11 w-full max-w-[560px] items-center rounded-full border border-white/[0.1] bg-[#0A0A0A] px-4 transition-colors focus-within:border-white/[0.25]">
-                <Search className="h-4 w-4 shrink-0 text-white/45" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search"
-                  className="h-10 min-w-0 flex-1 bg-transparent pl-2.5 text-sm leading-4 text-white placeholder-white/45 outline-none"
-                />
-              </div>
-            </form>
+              <form
+                onSubmit={handleSearch}
+                className="relative w-full max-w-[560px]"
+              >
+                <div
+                  className={`flex h-11 w-full items-center rounded-full border bg-[#0A0A0A] px-4 transition-colors ${
+                    searchOpen ? "border-white/25" : "border-white/[0.1]"
+                  }`}
+                >
+                  <Search className="h-4 w-4 shrink-0 text-white/45" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={searchQuery}
+                    onFocus={() => {
+                      loadCoinsForSearch();
+                      setSearchOpen(true);
+                    }}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setSearchOpen(true);
+                    }}
+                    placeholder="Search coins or CA"
+                    className="h-10 min-w-0 flex-1 bg-transparent pl-2.5 text-sm leading-4 text-white placeholder-white/45 outline-none"
+                  />
+                  {searchQuery ? (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="text-white/40 hover:text-white"
+                      aria-label="Clear search"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  ) : (
+                    <kbd className="rounded-md border border-white/[0.08] bg-[#141414] px-1.5 py-0.5 font-mono text-[10px] text-white/35">
+                      ⌘K
+                    </kbd>
+                  )}
+                </div>
+
+                {/* Live Typeahead Dropdown */}
+                {searchOpen && (
+                  <div className="absolute left-0 right-0 top-[52px] z-50 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#141414]/95 shadow-2xl shadow-black/70 backdrop-blur-xl">
+                    <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2 text-[11px] text-white/40">
+                      <span>
+                        {searchQuery.trim() ? "Matching coins" : "Top active pools"}
+                      </span>
+                      <span>Enter to explore all</span>
+                    </div>
+
+                    {coinsCache === null ? (
+                      <div className="px-4 py-6 text-center text-xs text-white/40">
+                        Loading coins...
+                      </div>
+                    ) : searchResults.length === 0 ? (
+                      <div className="px-4 py-6 text-center text-xs text-white/40">
+                        No coins match &ldquo;{searchQuery}&rdquo;
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-white/[0.05]">
+                        {searchResults.map((coin) => {
+                          const poolSol = Number(
+                            (coin.totalFeePoolSol * 0.8).toFixed(2)
+                          );
+                          return (
+                            <Link
+                              key={coin.mint}
+                              href={`/coin/${coin.mint}`}
+                              onClick={() => setSearchOpen(false)}
+                              className="flex items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.05]"
+                            >
+                              <div className="flex min-w-0 items-center gap-3">
+                                <TokenAvatar
+                                  ticker={coin.ticker}
+                                  imageUrl={coin.imageUrl}
+                                  size="xs"
+                                />
+                                <div className="min-w-0">
+                                  <div className="flex items-baseline gap-1.5">
+                                    <span className="truncate text-[13px] font-medium text-white">
+                                      {coin.name}
+                                    </span>
+                                    <span className="font-mono text-[11px] text-white/40">
+                                      ${coin.ticker}
+                                    </span>
+                                  </div>
+                                  <div className="font-mono text-[10px] text-white/30">
+                                    {shortAddr(coin.mint, 5)}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="shrink-0 text-right">
+                                <div className="money-figure text-xs font-semibold text-white">
+                                  {formatMc(coin.marketCap)}
+                                </div>
+                                <div className="money-figure text-[11px] text-[#22C55E]">
+                                  {formatSol(poolSol)} pool
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </form>
+            </div>
 
             {/* Right Actions */}
             <div className="ml-auto flex shrink-0 items-center gap-2">
