@@ -3,7 +3,6 @@
 import React, { createContext, useContext, useMemo, useState } from "react";
 import { ConnectionProvider, WalletProvider, useWallet } from "@solana/wallet-adapter-react";
 import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
-import { PhantomWalletAdapter, SolflareWalletAdapter } from "@solana/wallet-adapter-wallets";
 import "@solana/wallet-adapter-react-ui/styles.css";
 import { DEMO_CALLER_HANDLE, DEMO_CALLER_WALLET } from "@/lib/pump/constants";
 
@@ -60,10 +59,8 @@ export function useActiveWallet() {
 export function SolanaWalletProvider({ children }: { children: React.ReactNode }) {
   const endpoint =
     process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com";
-  const wallets = useMemo(
-    () => [new PhantomWalletAdapter(), new SolflareWalletAdapter()],
-    []
-  );
+  // Solana Wallet Standard auto-detects Phantom, Solflare, Backpack, etc. with zero bundle bloat
+  const wallets = useMemo(() => [], []);
 
   return (
     <ConnectionProvider endpoint={endpoint}>
