@@ -236,7 +236,7 @@ export async function createCoinRecord(input: {
   imageUrl?: string;
   creatorWallet: string;
   vaultAddress?: string;
-  quotePair?: "SOL" | "USDC" | "CUSTOM";
+  quotePair?: "SOL" | "PUMP" | "USDC" | "CUSTOM";
   quoteMint?: string;
   initialBuySol?: number;
   twitter?: string;

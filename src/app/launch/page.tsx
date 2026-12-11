@@ -6,7 +6,7 @@ import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { VersionedTransaction } from "@solana/web3.js";
 import { PLATFORM_TOKEN } from "@/lib/pump/constants";
 
-type LiquidityPair = "SOL" | "USDC" | "CUSTOM";
+type LiquidityPair = "SOL" | "PUMP" | "USDC" | "CUSTOM";
 
 export default function LaunchPage() {
   const { connection } = useConnection();
@@ -85,7 +85,7 @@ export default function LaunchPage() {
       return;
     }
     if (liquidityPair === "CUSTOM" && !customPairMint.trim()) {
-      setError("Enter a custom pair mint or select SOL / USDC.");
+      setError("Enter a custom pair mint or select SOL / PUMP / USDC.");
       return;
     }
 
@@ -302,7 +302,7 @@ export default function LaunchPage() {
             <label className="mb-2 block text-xs font-medium text-white/60">
               Pool liquidity pair
             </label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <button
                 type="button"
                 onClick={() => setLiquidityPair("SOL")}
@@ -313,6 +313,18 @@ export default function LaunchPage() {
                 }`}
               >
                 SOL
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLiquidityPair("PUMP")}
+                className={`flex h-11 items-center justify-center gap-2 rounded-xl border text-xs font-medium transition-colors ${
+                  liquidityPair === "PUMP"
+                    ? "border-white bg-white text-[#0A0A0A]"
+                    : "border-white/[0.08] bg-[#0A0A0A] text-white/65 hover:border-white/20 hover:text-white"
+                }`}
+              >
+                PUMP
               </button>
 
               <button

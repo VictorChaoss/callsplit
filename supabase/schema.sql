@@ -25,7 +25,7 @@ create table if not exists coins (
   image_url text not null default '',
   creator_wallet text not null,
   vault_address text not null,
-  quote_pair text not null default 'SOL' check (quote_pair in ('SOL', 'USDC', 'CUSTOM')),
+  quote_pair text not null default 'SOL' check (quote_pair in ('SOL', 'PUMP', 'USDC', 'CUSTOM')),
   quote_mint text,
   phase text not null default 'BONDING_CURVE' check (phase in ('BONDING_CURVE', 'PUMPSWAP')),
   bonding_curve_progress integer not null default 0,

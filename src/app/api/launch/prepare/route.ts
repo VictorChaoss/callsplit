@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       ticker: String(body.ticker),
       description: String(body.description ?? ""),
       imageUrl: body.imageUrl ? String(body.imageUrl) : undefined,
-      quotePair: (body.liquidityPair as "SOL" | "USDC" | "CUSTOM") ?? "SOL",
+      quotePair: (body.liquidityPair as "SOL" | "PUMP" | "USDC" | "CUSTOM") ?? "SOL",
       quoteMint: body.customQuoteMint ? String(body.customQuoteMint) : undefined,
       initialBuySol,
       creatorWallet: String(body.creatorWallet),

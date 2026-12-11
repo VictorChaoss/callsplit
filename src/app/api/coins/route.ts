@@ -35,7 +35,7 @@ export async function POST(req: Request) {
       imageUrl: body.imageUrl ? String(body.imageUrl) : undefined,
       creatorWallet: String(body.creatorWallet ?? ""),
       vaultAddress: body.vaultAddress ? String(body.vaultAddress) : undefined,
-      quotePair: (body.quotePair as "SOL" | "USDC" | "CUSTOM") ?? "SOL",
+      quotePair: (body.quotePair as "SOL" | "PUMP" | "USDC" | "CUSTOM") ?? "SOL",
       quoteMint: body.quoteMint ? String(body.quoteMint) : undefined,
       initialBuySol: Number(body.initialBuySol ?? 0),
       twitter: body.twitter ? String(body.twitter) : undefined,

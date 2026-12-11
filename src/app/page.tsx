@@ -2,7 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { Check, Copy } from "lucide-react";
 import { formatCountdown, formatMc, formatSol, timeAgo } from "@/lib/format";
+import { PLATFORM_TOKEN } from "@/lib/pump/constants";
 import type { CoinWithStats } from "@/components/CoinCard";
 import type { FlywheelStats, NativeCallout } from "@/lib/types";
 
@@ -13,6 +15,14 @@ export default function HomePage() {
   const [callouts, setCallouts] = useState<NativeCallout[]>([]);
   const [flywheel, setFlywheel] = useState<FlywheelStats | null>(null);
   const [countdown, setCountdown] = useState("--:--:--");
+  const [copiedCa, setCopiedCa] = useState(false);
+
+  const handleCopyCa = () => {
+    if (!PLATFORM_TOKEN.MINT) return;
+    navigator.clipboard.writeText(PLATFORM_TOKEN.MINT);
+    setCopiedCa(true);
+    setTimeout(() => setCopiedCa(false), 1500);
+  };
 
   useEffect(() => {
     Promise.all([
@@ -85,6 +95,36 @@ export default function HomePage() {
           >
             Launch
           </Link>
+        </div>
+
+        <div
+          className="animate-card-in mt-5 flex justify-center"
+          style={{ animationDelay: "380ms" }}
+        >
+          {PLATFORM_TOKEN.MINT ? (
+            <button
+              type="button"
+              onClick={handleCopyCa}
+              title="Copy $CALLSPLIT Contract Address"
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#171717] px-3.5 py-1.5 text-xs transition-colors hover:border-white/20"
+            >
+              <span className="font-medium text-white/50">$CALLSPLIT CA</span>
+              <span className="font-mono text-white/85">
+                {PLATFORM_TOKEN.MINT}
+              </span>
+              {copiedCa ? (
+                <Check className="h-3.5 w-3.5 text-[#22C55E]" />
+              ) : (
+                <Copy className="h-3.5 w-3.5 text-white/40" />
+              )}
+            </button>
+          ) : (
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#171717]/80 px-3.5 py-1.5 text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+              <span className="font-medium text-white/50">$CALLSPLIT CA</span>
+              <span className="font-mono text-white/35">Launching soon</span>
+            </div>
+          )}
         </div>
       </section>
 
