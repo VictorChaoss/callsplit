@@ -87,14 +87,14 @@ export async function sweepCreatorVaultOnChain(
 }
 
 /**
- * Swaps swept SOL from non-2x coins into $CALLOUT via Jupiter v6 Swap API.
- * Returns the real Solana tx signature and exact $CALLOUT tokens bought.
+ * Swaps swept SOL from non-2x coins into $CALLSPLIT via Jupiter v6 Swap API.
+ * Returns the real Solana tx signature and exact $CALLSPLIT tokens bought.
  */
 export async function executeCalloutBuybackOnChain(
   solAmount: number
 ): Promise<{ signature: string; calloutTokensBought: number; live: boolean }> {
   const vault = loadVaultAuthority();
-  if (!vault || solAmount <= 0.001) {
+  if (!vault || !PLATFORM_TOKEN.MINT || solAmount <= 0.001) {
     return {
       signature: `5SimBuyback${Math.random().toString(36).slice(2, 12)}`,
       calloutTokensBought: Math.round(solAmount * 323_000),
@@ -104,7 +104,7 @@ export async function executeCalloutBuybackOnChain(
 
   const lamports = Math.floor(solAmount * LAMPORTS_PER_SOL);
 
-  // 1. Fetch live Jupiter quote: SOL -> $CALLOUT
+  // 1. Fetch live Jupiter quote: SOL -> $CALLSPLIT
   const quoteUrl = new URL("https://quote-api.jup.ag/v6/quote");
   quoteUrl.searchParams.set("inputMint", WSOL_MINT);
   quoteUrl.searchParams.set("outputMint", PLATFORM_TOKEN.MINT);

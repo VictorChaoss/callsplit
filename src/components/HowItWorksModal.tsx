@@ -19,8 +19,8 @@ export function HowItWorksModal({ open, onClose }: Props) {
     },
     {
       num: "02",
-      title: "DYNAMIC 5X / 2X TIERS + WATERFALL → $CALLOUT BURN",
-      desc: "Under $250K MC: verified 5x+ callers split the fee pool. Above $250K MC: drops to 2x+ so big PumpSwap runners stay active. If a coin tops out with zero 5x calls, fees waterfall to 2x+ callers. Zero 2x calls? Fees buy & burn $CALLOUT.",
+      title: "2X / 5X / 10X TIERS → $CALLSPLIT BURN",
+      desc: "Verified 2x+ callers (5m TWAP) split the hourly creator fee pool with 1x (2x+), 2.5x (5x+), and 4x (10x+) tier boosts. Zero 2x calls? Fees buy & burn $CALLSPLIT.",
     },
     {
       num: "03",
@@ -49,7 +49,7 @@ export function HowItWorksModal({ open, onClose }: Props) {
               05 / PROTOCOL SPECIFICATION
             </div>
             <h2 className="font-display mt-1 text-lg font-extrabold tracking-[0.02em] text-white">
-              $CALLOUT RULES &amp; ANTI-ABUSE
+              $CALLSPLIT RULES &amp; ANTI-ABUSE
             </h2>
           </div>
           <button

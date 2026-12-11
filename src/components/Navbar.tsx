@@ -27,6 +27,7 @@ export function Navbar() {
   ];
 
   const copyPlatformCa = () => {
+    if (!PLATFORM_TOKEN.MINT) return;
     navigator.clipboard.writeText(PLATFORM_TOKEN.MINT);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -41,11 +42,11 @@ export function Navbar() {
             <Link href="/" className="flex shrink-0 items-center gap-2">
               <img
                 src="/logo.png"
-                alt="$CALLOUT"
+                alt="$CALLSPLIT"
                 className="h-6 w-6 rounded-[5px] border border-[#2B313F] bg-[#0E1117] object-contain"
               />
               <span className="text-[14px] font-semibold tracking-[-0.02em] text-[#EAECEF]">
-                callout
+                callsplit
               </span>
             </Link>
 
@@ -77,21 +78,23 @@ export function Navbar() {
 
           {/* Right: Understated CA Copy + Wallet */}
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              onClick={copyPlatformCa}
-              title="Copy $CALLOUT Contract Address"
-              className="hidden h-8 items-center gap-2 rounded-md border border-[#1C212E] bg-[#0E1117] px-2.5 text-[12px] transition hover:border-[#2B313F] md:inline-flex"
-            >
-              <span className="text-[#848E9C]">$CALLOUT</span>
-              <span className="font-mono text-[11px] text-[#EAECEF]">
-                {shortAddr(PLATFORM_TOKEN.MINT, 4)}
-              </span>
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-[#2EE59D]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-[#5E6673]" />
-              )}
-            </button>
+            {PLATFORM_TOKEN.MINT && (
+              <button
+                onClick={copyPlatformCa}
+                title="Copy $CALLSPLIT Contract Address"
+                className="hidden h-8 items-center gap-2 rounded-md border border-[#1C212E] bg-[#0E1117] px-2.5 text-[12px] transition hover:border-[#2B313F] md:inline-flex"
+              >
+                <span className="text-[#848E9C]">$CALLSPLIT</span>
+                <span className="font-mono text-[11px] text-[#EAECEF]">
+                  {shortAddr(PLATFORM_TOKEN.MINT, 4)}
+                </span>
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-[#2EE59D]" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-[#5E6673]" />
+                )}
+              </button>
+            )}
 
             <WalletMultiButton />
           </div>

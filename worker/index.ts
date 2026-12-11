@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * $CALLOUT — 24/7 INDEXER & SETTLEMENT WORKER (Railway / Hetzner ~$5/mo)
+ * $CALLSPLIT — 24/7 INDEXER & SETTLEMENT WORKER (Railway / Hetzner ~$5/mo)
  * Run via: npm run worker
  *
  * Responsibilities:
- *  1. PumpPortal WebSocket: streams live trades on all $CALLOUT coins
+ *  1. PumpPortal WebSocket: streams live trades on all $CALLSPLIT coins
  *     -> Computes real 5m TWAP, counts unique post-call buyers (>=25),
  *        and enforces the 15-minute No-Dump rule (>50% sell -> DISQUALIFIED).
  *  2. Pump.fun Native Callouts Poller (every 15s):
@@ -372,7 +372,7 @@ async function checkAndSettleRound(): Promise<void> {
 // ============================================================================
 // BOOTSTRAP
 // ============================================================================
-console.log("[worker] Starting $CALLOUT 24/7 Indexer & Settlement Worker...");
+console.log("[worker] Starting $CALLSPLIT 24/7 Indexer & Settlement Worker...");
 startTradeStream();
 setInterval(() => {
   pollNativeCallouts().catch((e) => console.error("[worker] Callout poll error:", e));

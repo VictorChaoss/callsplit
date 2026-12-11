@@ -28,7 +28,7 @@ export interface AtomicDevLaunchResult {
  *    (ZERO pre-transfer to Escrow Vault; $0 lost if Solana drops the tx!)
  *  - The on-chain `creator` pubkey inside the Pump.fun `create` instruction
  *    AND the `creator_vault` PDA in any bundled `buy` instruction are patched
- *    to our Protocol Escrow Vault (`391984zHozWvFkTvjZjy5qUYX6iRYqGARV6hQyRmhHU7`),
+ *    to our Protocol Escrow Vault (`VAULT_AUTHORITY_SECRET`),
  *    permanently locking 100% of Pump.fun + PumpSwap creator fees to the Vault!
  *  - Server partially signs with `mintKeypair` only, returning base64 tx for Phantom.
  */
